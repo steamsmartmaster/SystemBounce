@@ -332,7 +332,7 @@ def make_youtube(out: Path):
     arrow(d, lx + lw2 + 6, dx - 8, ay, w=3, head=7)
 
     # HUD showcase strip under the two windows (ends above the footer bar)
-    hx, hy, hw, hh = paste_crop(img, d, SHOTS / "04-hud-dark.png", CROP_HUD, rx, 468, width=348,
+    hx, hy, hw, hh = paste_crop(img, d, SHOTS / "04-hud-dark.png", CROP_HUD, rx, 462, width=342,
                                 border=4, shadow=6)
     d.rectangle([hx, hy - 28, hx + 146, hy], fill=C["ink"], outline=C["paper"], width=2)
     d.text((hx + 73, hy - 14), "HUD SHOWCASE", font=f_display(15), fill=C["on_accent"], anchor="mm")
@@ -399,7 +399,7 @@ def make_wide(out: Path):
     ay = ly + 120
     arrow(d, dx + dw + 6, lx - 8, ay, w=3, head=7)
 
-    hx, hy, hw, hh = paste_crop(img, d, SHOTS / "04-hud-dark.png", CROP_HUD, rx, 468, width=348,
+    hx, hy, hw, hh = paste_crop(img, d, SHOTS / "04-hud-dark.png", CROP_HUD, rx, 462, width=342,
                                 border=4, shadow=6)
     d.rectangle([hx, hy - 28, hx + 146, hy], fill=C["ink"], outline=C["paper"], width=2)
     d.text((hx + 73, hy - 14), "HUD SHOWCASE", font=f_display(15), fill=C["on_accent"], anchor="mm")
