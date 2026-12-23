@@ -1,0 +1,45 @@
+{
+  "name": "KeyBinds",
+  "description": "Shows active module key bindings.",
+  "enabled": true,
+  "singleton": true,
+  "alignment": {
+    "horizontalAlignment": "Left",
+    "horizontalOffset": 10,
+    "verticalAlignment": "Top",
+    "verticalOffset": 90
+  },
+  "values": [
+    {
+      "type": "COLOR",
+      "name": "Background",
+      "value": 0
+    },
+    {
+      "type": "COLOR",
+      "name": "Border",
+      "value": 0
+    },
+    {
+      "type": "COLOR",
+      "name": "TextColor",
+      "value": 0
+    },
+    {
+      "type": "COLOR",
+      "name": "AccentColor",
+      "value": 0
+    },
+    {
+      "type": "CHOOSE",
+      "name": "Radius",
+      "value": "Theme",
+      "choices": ["Theme", "0", "2", "4"]
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "DoubleBorder",
+      "value": false
+    }
+  ]
+}

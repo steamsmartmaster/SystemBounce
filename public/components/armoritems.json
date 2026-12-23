@@ -1,0 +1,69 @@
+{
+  "name": "ArmorItems",
+  "description": "Displays your equipped armor.",
+  "enabled": false,
+  "singleton": true,
+  "alignment": {
+    "horizontalAlignment": "CenterTranslated",
+    "horizontalOffset": 240,
+    "verticalAlignment": "Bottom",
+    "verticalOffset": 15
+  },
+  "values": [
+    {
+      "type": "CHOOSE",
+      "name": "Layout",
+      "value": "Vertical",
+      "choices": [
+        "Vertical",
+        "Horizontal"
+      ]
+    },
+    {
+      "type": "COLOR",
+      "name": "Background",
+      "value": 0
+    },
+    {
+      "type": "COLOR",
+      "name": "SlotBackground",
+      "value": 0
+    },
+    {
+      "type": "COLOR",
+      "name": "Border",
+      "value": 0
+    },
+    {
+      "type": "COLOR",
+      "name": "TextColor",
+      "value": 0
+    },
+    {
+      "type": "COLOR",
+      "name": "AccentColor",
+      "value": 0
+    },
+    {
+      "type": "COLOR",
+      "name": "DurabilityColor",
+      "value": 0
+    },
+    {
+      "type": "CHOOSE",
+      "name": "Radius",
+      "value": "Theme",
+      "choices": [
+        "Theme",
+        "0",
+        "2",
+        "4"
+      ]
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "DoubleBorder",
+      "value": false
+    }
+  ]
+}

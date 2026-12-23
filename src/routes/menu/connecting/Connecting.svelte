@@ -1,0 +1,81 @@
+<script lang="ts">
+    import {onMount} from "svelte";
+    import {getConnectionDetails, getGameWindow} from "../../../integration/rest";
+    import {listen} from "../../../integration/ws";
+    import type {ConnectionDetails, GameWindow} from "../../../integration/types";
+    import type {ConnectionDetailsEvent} from "../../../integration/events";
+
+    interface Part {
+        text: string;
+        value?: boolean;
+    }
+
+    let details: ConnectionDetails | null = $state(null);
+    let gameWindow = $state<GameWindow | null>(null);
+    let innerHeight = $state(0);
+
+    // One GUI pixel and the GUI row under the status text, which the client draws at height / 2 - 80
+    const guiPixel = $derived(gameWindow ? innerHeight / gameWindow.height * gameWindow.scaleFactor : 0);
+    const top = $derived(gameWindow ? (Math.floor(gameWindow.scaledHeight / 2) - 62) * guiPixel : 0);
+    const parts = $derived(details ? sentence(details) : []);
+
+    function sentence({remoteAddress, serverAddress, proxy}: ConnectionDetails): Part[] {
+        if (proxy) {
+            return [
+                {text: "Through proxy "},
+                {text: remoteAddress, value: true},
+                {text: " to "},
+                {text: serverAddress, value: true}
+            ];
+        }
+
+        return [
+            {text: "Direct to "},
+            {text: serverAddress, value: true},
+            {text: ` (${remoteAddress})`}
+        ];
+    }
+
+    async function updateGameWindow() {
+        gameWindow = await getGameWindow();
+    }
+
+    listen("scaleFactorChange", updateGameWindow);
+
+    listen("connectionDetails", (event: ConnectionDetailsEvent) => {
+        details = event.details;
+    });
+
+    onMount(async () => {
+        await updateGameWindow();
+        const current = await getConnectionDetails();
+        // An event received while fetching is newer
+        details ??= current;
+    });
+</script>
+
+<svelte:window bind:innerHeight onresize={updateGameWindow}/>
+
+{#if details && gameWindow}
+    <div class="connection-details" style="top: {top}px; font-size: {Math.max(12, 4 * guiPixel)}px">
+        {#each parts as part}<span class:value={part.value}>{part.text}</span>{/each}
+    </div>
+{/if}
+
+<style lang="scss">
+  .connection-details {
+    position: fixed;
+    left: 0;
+    right: 0;
+    text-align: center;
+    white-space: pre;
+    font-family: var(--sb-font-mono);
+    color: var(--sb-text-muted);
+    text-shadow: 1px 1px 0 var(--sb-bg-primary);
+  }
+
+  .value {
+    color: var(--sb-text);
+    font-weight: 700;
+  }
+</style>

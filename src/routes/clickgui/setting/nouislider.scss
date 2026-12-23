@@ -1,0 +1,62 @@
+
+/* System 6 slider: square 1px-bordered track, square accent handle, no glow. */
+.noUi-target {
+    margin: 10px 0;
+    height: 6px;
+    border: 1px solid var(--sb-border);
+    border-radius: 0;
+    background-color: var(--sb-bg-inset);
+    box-shadow: none;
+}
+
+.noUi-connects {
+    border-radius: 0;
+}
+
+.noUi-connect {
+    background-color: var(--sb-accent);
+}
+
+.noUi-horizontal .noUi-handle {
+    width: 12px !important;
+    height: 12px !important;
+    right: -6px;
+    top: -4px;
+    transform: none;
+    background-color: var(--sb-accent);
+    border: 1px solid var(--sb-border);
+    border-radius: 0;
+    box-shadow: none;
+    cursor: ew-resize;
+}
+
+.noUi-handle::after,
+.noUi-handle::before {
+    display: none;
+}
+
+.noUi-horizontal .noUi-handle:hover,
+.noUi-horizontal .noUi-handle.noUi-active {
+    background-color: var(--sb-text);
+    border-color: var(--sb-accent);
+    box-shadow: none;
+}
+
+.noUi-handle:focus-visible {
+    outline: 1px solid var(--sb-accent);
+    outline-offset: 1px;
+}
+
+[disabled].noUi-target {
+    border-color: var(--sb-border-subtle);
+    background-color: var(--sb-bg-inset);
+}
+
+[disabled] .noUi-connect {
+    background-color: var(--sb-border);
+}
+
+[disabled] .noUi-handle {
+    background-color: var(--sb-border);
+    border-color: var(--sb-border-subtle);
+}

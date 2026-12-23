@@ -1,0 +1,330 @@
+/*
+ * SystemBounce — legacy variable bridge.
+ *
+ * The palette lives in src/theme/theme_config.ts and is written to the root as
+ * --sb-* tokens by applyTheme(). This file only:
+ *   1. declares the font stacks and a handful of shared metric helpers;
+ *   2. maps every legacy LiquidBounce variable (--clickgui-*, --menu-*,
+ *      --arraylist-*, …) onto the --sb-* tokens, so stock markup and any
+ *      not-yet-restyled surface follows the active light/dark theme.
+ *
+ * Rules: no raw palette values here. Everything is var(--sb-*) or a
+ * color-mix() of tokens, so light/dark swap is a single root-variable change.
+ * New code should consume --sb-* directly instead of these aliases.
+ */
+
+:root {
+  /* Type: ChicagoFLF for captions/title bars, Monaco for data and body. */
+  --sb-font-display: "ChicagoFLF", "Chicago", "Monaco", monospace;
+  --sb-font-mono: "Monaco", "ChicagoFLF", monospace;
+  --sb-font-body: var(--sb-font-mono);
+  --sb-font-finder: "FindersKeepers", "ChicagoFLF", monospace;
+  --sb-font-kare: "ChiKareGo2", "ChicagoFLF", monospace;
+}
+
+:root {
+  /* ── Foundation ─────────────────────────────────────────────────── */
+  --surface-color: var(--sb-bg-primary);
+  --text-color: var(--sb-text);
+  --text-dimmed-color: var(--sb-text-muted);
+
+  --accent-color: var(--sb-accent);
+  --accent-hover-color: color-mix(in srgb, var(--sb-accent) 84%, var(--sb-text));
+  --accent-subtle-background-color: var(--sb-accent-soft);
+
+  --success-color: var(--sb-success);
+  --error-color: var(--sb-danger);
+  --premium-color: var(--sb-success);
+  --warning-color: var(--sb-warning);
+  --grid-color: color-mix(in srgb, var(--sb-border-subtle) 40%, transparent);
+
+  /* ── ClickGUI ───────────────────────────────────────────────────── */
+  --clickgui-base-color: var(--sb-bg-primary);
+  --clickgui-text-color: var(--sb-text);
+  --clickgui-text-dimmed-color: var(--sb-text-muted);
+  --clickgui-grid-color: var(--grid-color);
+
+  --clickgui-base-30-color: color-mix(in srgb, var(--sb-bg-secondary) 60%, transparent);
+  --clickgui-base-36-color: color-mix(in srgb, var(--sb-bg-secondary) 78%, transparent);
+  --clickgui-base-50-color: var(--sb-bg-inset);
+  --clickgui-base-60-color: color-mix(in srgb, var(--sb-bg-inset) 90%, transparent);
+  --clickgui-base-70-color: var(--sb-bg-secondary);
+  --clickgui-base-80-color: var(--sb-bg-primary);
+  --clickgui-base-85-color: var(--sb-bg-secondary);
+  --clickgui-base-90-color: var(--sb-bg-primary);
+
+  --clickgui-description-background-color: var(--sb-bg-raised);
+  --clickgui-description-shadow-color: var(--sb-shadow);
+  --clickgui-description-arrow-color: var(--sb-bg-raised);
+
+  --clickgui-overlay-background-color: var(--sb-bg-inset);
+  --clickgui-panel-shadow-color: var(--sb-shadow);
+  --clickgui-panel-header-background-color: var(--sb-bg-secondary);
+  --clickgui-panel-header-border-color: var(--sb-border);
+  --clickgui-panel-body-background-color: var(--sb-bg-primary);
+  --clickgui-panel-toggle-icon-color: var(--sb-text);
+
+  --clickgui-module-hover-background-color: var(--sb-bg-secondary);
+  --clickgui-module-highlight-color: var(--sb-accent);
+  --clickgui-module-enabled-color: var(--sb-accent);
+  --clickgui-module-settings-background-color: var(--sb-bg-inset);
+  --clickgui-module-settings-border-color: var(--sb-border-subtle);
+
+  --clickgui-search-background-color: var(--sb-bg-inset);
+  --clickgui-search-shadow-color: var(--sb-shadow);
+  --clickgui-search-border-color: var(--sb-border);
+  --clickgui-search-enabled-color: var(--sb-accent);
+  --clickgui-search-alias-color: color-mix(in srgb, var(--sb-text-muted) 70%, transparent);
+  --clickgui-search-hint-color: color-mix(in srgb, var(--sb-text) 40%, transparent);
+
+  --clickgui-tabs-background-color: var(--sb-bg-secondary);
+  --clickgui-tabs-shadow-color: var(--sb-shadow);
+  --clickgui-tab-hover-background-color: var(--sb-bg-raised);
+  --clickgui-tab-active-background-color: var(--sb-accent);
+  --clickgui-tab-active-border-color: var(--sb-border);
+
+  --clickgui-input-background-color: var(--sb-bg-inset);
+  --clickgui-input-border-color: var(--sb-border);
+  --clickgui-button-background-color: var(--sb-accent);
+  --clickgui-button-hover-background-color: var(--accent-hover-color);
+  --clickgui-setting-group-border-color: var(--sb-border-subtle);
+  --clickgui-dropdown-trigger-background-color: var(--sb-accent);
+  --clickgui-dropdown-background-color: var(--sb-bg-raised);
+  --clickgui-dropdown-border-color: var(--sb-border);
+  --clickgui-dropdown-option-color: var(--sb-text-muted);
+  --clickgui-dropdown-option-hover-color: var(--sb-text);
+  --clickgui-dropdown-option-selected-color: var(--sb-accent);
+  --clickgui-selection-chip-background-color: var(--sb-bg-secondary);
+  --clickgui-selection-chip-color: var(--sb-text-muted);
+  --clickgui-selection-chip-selected-background-color: var(--sb-accent-soft);
+  --clickgui-selection-chip-selected-color: var(--sb-accent);
+  --clickgui-selection-chip-remove-background-color: color-mix(in srgb, var(--sb-danger) 12%, transparent);
+  --clickgui-selection-chip-remove-color: var(--sb-danger);
+  --clickgui-switch-track-color: color-mix(in srgb, var(--sb-text) 22%, var(--sb-bg-inset));
+  --clickgui-switch-thumb-color: var(--sb-text);
+  --clickgui-switch-track-active-color: var(--sb-accent);
+  --clickgui-switch-thumb-active-color: var(--sb-accent-text);
+  --clickgui-slider-track-color: color-mix(in srgb, var(--sb-text) 16%, var(--sb-bg-inset));
+  --clickgui-slider-handle-color: var(--sb-accent);
+  --clickgui-slider-fill-color: var(--sb-accent);
+  --clickgui-color-picker-border-color: var(--sb-border);
+  --clickgui-curve-accent-color: var(--sb-accent);
+  --clickgui-curve-grid-color: var(--clickgui-grid-color);
+  --clickgui-curve-axis-color: var(--sb-text-muted);
+
+  --clickgui-hud-editor-grid-color: var(--clickgui-grid-color);
+  --clickgui-hud-editor-anchor-zone-border-color: color-mix(in srgb, var(--sb-border-subtle) 70%, transparent);
+  --clickgui-hud-editor-anchor-zone-background-color: color-mix(in srgb, var(--sb-border-subtle) 10%, transparent);
+  --clickgui-hud-editor-anchor-zone-active-border-color: var(--sb-accent);
+  --clickgui-hud-editor-anchor-zone-active-background-color: color-mix(in srgb, var(--sb-accent) 18%, transparent);
+  --clickgui-hud-editor-anchor-point-color: var(--sb-text-muted);
+  --clickgui-hud-editor-anchor-point-active-color: var(--sb-accent);
+  --clickgui-hud-editor-anchor-point-active-ring-color: var(--sb-accent);
+  --clickgui-hud-editor-anchor-point-active-shadow-color: color-mix(in srgb, var(--sb-accent) 75%, transparent);
+  --clickgui-hud-editor-magnetic-guide-color: var(--sb-accent);
+  --clickgui-hud-editor-magnetic-guide-shadow-color: color-mix(in srgb, var(--sb-accent) 70%, transparent);
+  --clickgui-hud-editor-magnetic-reference-background-color: color-mix(in srgb, var(--sb-accent) 55%, transparent);
+  --clickgui-hud-editor-draggable-element-outline-color: var(--sb-accent);
+  --clickgui-hud-editor-draggable-element-background-color: color-mix(in srgb, var(--sb-accent) 30%, transparent);
+  --clickgui-hud-editor-draggable-element-position-outline-color: var(--sb-accent);
+  --clickgui-hud-editor-draggable-element-position-background-color: color-mix(in srgb, var(--sb-accent) 30%, transparent);
+  --clickgui-hud-editor-component-settings-background-color: var(--sb-bg-primary);
+  --clickgui-hud-editor-component-settings-shadow-color: var(--sb-shadow);
+  --clickgui-hud-editor-drawer-toggle-button-background-color: var(--sb-accent);
+  --clickgui-hud-editor-drawer-toggle-button-color: var(--sb-accent-text);
+  --clickgui-hud-editor-drawer-background-color: var(--sb-bg-secondary);
+  --clickgui-hud-editor-drawer-shadow-color: var(--sb-shadow);
+  --clickgui-hud-editor-drawer-component-background-color: var(--sb-bg-primary);
+  --clickgui-hud-editor-drawer-component-border-color: var(--sb-border-subtle);
+  --clickgui-hud-editor-drawer-component-hover-background-color: var(--sb-accent-soft);
+  --clickgui-hud-editor-drawer-component-hover-border-color: var(--sb-accent);
+  --clickgui-hud-editor-drawer-component-name-color: var(--sb-text);
+  --clickgui-hud-editor-drawer-component-description-color: var(--sb-text-muted);
+
+  /* ── Menu ───────────────────────────────────────────────────────── */
+  --menu-base-color: var(--sb-bg-primary);
+  --menu-text-color: var(--sb-text);
+  --menu-text-dimmed-color: var(--sb-text-muted);
+  --menu-error-color: var(--sb-danger);
+  --menu-account-premium-color: var(--sb-success);
+  --menu-button-loader-color: var(--sb-text);
+
+  --menu-base-36-color: var(--sb-bg-secondary);
+  --menu-base-50-color: var(--sb-bg-inset);
+  --menu-base-68-color: var(--sb-bg-secondary);
+  --menu-base-70-color: var(--sb-bg-secondary);
+  --menu-base-80-color: var(--sb-bg-primary);
+  --menu-base-90-color: var(--sb-bg-primary);
+
+  --menu-search-background-color: var(--sb-bg-inset);
+  --menu-search-border-color: var(--sb-border);
+  --menu-button-container-background-color: var(--sb-bg-secondary);
+  --menu-option-bar-background-color: var(--sb-bg-secondary);
+  --menu-option-bar-divider-color: var(--sb-border-subtle);
+  --menu-list-background-color: var(--sb-bg-secondary);
+  --menu-list-item-background-color: var(--sb-bg-primary);
+  --menu-list-item-hover-background-color: var(--sb-accent);
+  --menu-list-item-hover-subtitle-color: var(--sb-accent-text);
+  --menu-list-tag-background-color: var(--sb-bg-inset);
+  --menu-icon-text-button-background-color: var(--sb-bg-secondary);
+  --menu-icon-text-button-accent-color: var(--sb-accent);
+  --menu-icon-text-button-icon-background-color: var(--sb-accent);
+  --menu-title-button-icon-color: var(--sb-text);
+  --menu-title-button-icon-hover-color: var(--sb-accent);
+  --menu-main-button-background-color: var(--sb-bg-secondary);
+  --menu-main-button-accent-color: var(--sb-accent);
+  --menu-main-button-icon-background-color: var(--sb-accent);
+  --menu-main-button-icon-hover-background-color: var(--sb-text);
+  --menu-main-button-icon-foreground-color: var(--sb-accent-text);
+  --menu-main-button-icon-hover-foreground-color: var(--sb-bg-primary);
+  --menu-main-button-text-color: var(--sb-text);
+  --menu-child-button-background-color: var(--sb-accent);
+  --menu-child-button-hover-background-color: var(--sb-text);
+  --menu-child-button-icon-color: var(--sb-accent-text);
+  --menu-child-button-icon-hover-color: var(--sb-bg-primary);
+  --menu-child-button-hover-text-color: var(--sb-accent);
+  --menu-input-background-color: var(--sb-bg-inset);
+  --menu-input-divider-color: var(--sb-border);
+  --menu-input-error-border-color: var(--sb-danger);
+  --menu-input-icon-background-color: var(--sb-accent);
+  --menu-switch-track-color: color-mix(in srgb, var(--sb-text) 22%, var(--sb-bg-inset));
+  --menu-switch-thumb-color: var(--sb-text);
+  --menu-switch-track-active-color: var(--sb-accent);
+  --menu-switch-thumb-active-color: var(--sb-accent-text);
+  --menu-button-background-color: var(--sb-accent);
+  --menu-button-hover-background-color: var(--accent-hover-color);
+  --menu-button-secondary-background-color: var(--sb-bg-secondary);
+  --menu-button-secondary-hover-background-color: var(--sb-bg-inset);
+  --menu-modal-backdrop-color: var(--sb-overlay);
+  --menu-modal-background-color: var(--sb-bg-primary);
+  --menu-modal-shadow-color: var(--sb-shadow);
+  --menu-modal-title-accent-color: var(--sb-accent);
+  --menu-modal-close-border-color: var(--sb-border);
+  --menu-modal-close-hover-background-color: color-mix(in srgb, var(--sb-text) 10%, transparent);
+  --menu-modal-tab-background-color: var(--sb-bg-secondary);
+  --menu-modal-tab-active-border-color: var(--sb-accent);
+  --menu-modal-sub-tab-background-color: var(--sb-bg-secondary);
+  --menu-modal-sub-tab-active-border-color: var(--sb-accent);
+  --menu-select-header-background-color: var(--sb-accent);
+  --menu-select-options-background-color: var(--sb-bg-raised);
+  --menu-wrapped-setting-header-background-color: var(--sb-bg-secondary);
+  --menu-wrapped-setting-content-background-color: var(--sb-bg-primary);
+  --menu-header-notification-background-color: var(--sb-bg-secondary);
+  --menu-header-notification-icon-background-color: var(--sb-accent);
+  --menu-header-notification-icon-error-background-color: var(--sb-danger);
+  --menu-account-header-background-color: var(--sb-bg-secondary);
+  --menu-account-switcher-background-color: var(--sb-bg-raised);
+  --menu-account-search-background-color: var(--sb-bg-inset);
+  --menu-account-search-border-color: var(--sb-border);
+
+  /* ── HUD ────────────────────────────────────────────────────────── */
+  --tabgui-base-color: var(--sb-bg-primary);
+  --tabgui-text-color: var(--sb-text);
+  --tabgui-text-dimmed-color: var(--sb-text-muted);
+  --tabgui-base-36-color: var(--sb-bg-inset);
+  --tabgui-base-50-color: var(--sb-bg-secondary);
+  --tabgui-base-68-color: var(--sb-hud-bg);
+  --tabgui-icon-background-color: var(--sb-bg-secondary);
+  --tabgui-category-background-color: var(--sb-bg-secondary);
+  --tabgui-category-active-background-color: var(--sb-accent);
+  --tabgui-module-selected-background-color: var(--sb-bg-inset);
+  --tabgui-modules-background-color: var(--sb-bg-secondary);
+
+  --arraylist-base-color: var(--sb-bg-primary);
+  --arraylist-text-color: var(--sb-text);
+  --arraylist-tag-color: var(--sb-text-muted);
+  --arraylist-background-color: var(--sb-hud-bg);
+  --arraylist-border-color: var(--sb-border);
+
+  --targethud-base-color: var(--sb-bg-primary);
+  --targethud-text-color: var(--sb-text);
+  --targethud-text-dimmed-color: var(--sb-text-muted);
+  --targethud-base-30-color: color-mix(in srgb, var(--sb-bg-primary) 30%, transparent);
+  --targethud-base-68-color: var(--sb-hud-bg);
+  --targethud-background-color: var(--sb-hud-bg);
+  --targethud-armor-point-background-color: var(--sb-bg-inset);
+  --targethud-armor-point-active-color: var(--sb-accent);
+  --targethud-health-progress-color: var(--hotbar-health-color);
+
+  --blockcounter-base-color: var(--sb-bg-primary);
+  --blockcounter-background-color: var(--sb-hud-bg);
+
+  --hotbar-base-color: var(--sb-bg-primary);
+  --hotbar-text-color: var(--sb-text);
+  --hotbar-base-68-color: var(--sb-hud-bg);
+  --hotbar-armor-color: var(--sb-accent);
+  --hotbar-air-color: color-mix(in srgb, var(--sb-text) 55%, var(--sb-bg-primary));
+  --hotbar-absorption-color: var(--sb-warning);
+  --hotbar-experience-color: var(--sb-success);
+  --hotbar-health-color: var(--sb-danger);
+  --hotbar-hunger-color: color-mix(in srgb, var(--sb-warning) 65%, var(--sb-danger));
+  --hotbar-status-background-color: var(--sb-hud-bg);
+  --hotbar-slot-background-color: var(--sb-hud-bg-secondary);
+  --hotbar-slot-border-color: var(--sb-border);
+  --hotbar-item-name-background-color: var(--sb-hud-bg);
+
+  --scoreboard-base-color: var(--sb-bg-primary);
+  --scoreboard-base-50-color: var(--sb-hud-bg-secondary);
+  --scoreboard-base-68-color: var(--sb-hud-bg);
+  --scoreboard-header-background-color: var(--sb-hud-bg-secondary);
+  --scoreboard-body-background-color: var(--sb-hud-bg);
+
+  --keystrokes-base-color: var(--sb-bg-primary);
+  --keystrokes-text-color: var(--sb-text);
+  --keystrokes-background-color: var(--sb-hud-bg);
+  --keystrokes-active-color: var(--sb-accent);
+
+  --item-damage-base-color: var(--sb-bg-primary);
+  --item-damage-background-color: var(--sb-hud-bg);
+  --item-enchant-glow-start-color: color-mix(in srgb, var(--sb-accent) 70%, transparent);
+  --item-enchant-glow-end-color: color-mix(in srgb, var(--sb-accent) 0%, transparent);
+  --item-count-shadow-color: var(--sb-shadow);
+  --inventory-background-color: var(--sb-hud-bg);
+
+  --keybinds-base-color: var(--sb-bg-primary);
+  --keybinds-text-color: var(--sb-text);
+  --keybinds-enabled-color: var(--sb-success);
+  --keybinds-base-68-color: var(--sb-hud-bg);
+  --keybinds-text-muted-color: color-mix(in srgb, var(--sb-text) 65%, transparent);
+  --keybinds-background-color: var(--sb-hud-bg);
+  --keybinds-header-background-color: var(--sb-hud-bg-secondary);
+  --keybinds-accent-color: var(--sb-accent);
+
+  --effects-amplifier-color: var(--sb-danger);
+  --effects-name-color: var(--sb-text);
+  --effects-background-color: var(--sb-hud-bg);
+  --effects-duration-color: var(--sb-text);
+
+  --notification-background-color: var(--sb-hud-bg);
+  --notification-success-color: var(--sb-success);
+  --notification-error-color: var(--sb-danger);
+  --notification-info-color: var(--sb-accent);
+  --notification-toggle-knob-color: var(--sb-text);
+  --notification-title-color: var(--sb-text);
+  --notification-message-color: var(--sb-text-muted);
+
+  /* ── Special visuals ────────────────────────────────────────────── */
+  --tooltip-background-color: var(--sb-bg-raised);
+  --tooltip-text-color: var(--sb-text);
+
+  --animated-logo-banner-start-color: var(--sb-accent);
+  --animated-logo-banner-middle-color: var(--sb-danger);
+  --animated-logo-banner-end-color: var(--sb-accent);
+  --animated-logo-text-start-color: var(--sb-accent-soft);
+  --animated-logo-text-middle-color: color-mix(in srgb, var(--sb-danger) 55%, var(--sb-bg-primary));
+  --animated-logo-text-end-color: var(--sb-accent-soft);
+  --animated-logo-foreground-color: var(--sb-text);
+  --animated-logo-divider-color: var(--sb-border);
+  --animated-logo-anniversary-highlight-color: var(--sb-warning);
+  --animated-logo-glow-primary-color: color-mix(in srgb, var(--sb-accent) 22%, transparent);
+  --animated-logo-glow-secondary-color: color-mix(in srgb, var(--sb-danger) 12%, transparent);
+
+  --confetti-color-1: var(--sb-accent);
+  --confetti-color-2: var(--sb-danger);
+  --confetti-color-3: var(--sb-success);
+  --confetti-color-4: var(--sb-warning);
+  --confetti-color-5: var(--sb-text);
+  --confetti-color-6: color-mix(in srgb, var(--sb-accent) 55%, var(--sb-bg-primary));
+  --confetti-color-7: color-mix(in srgb, var(--sb-danger) 45%, var(--sb-bg-primary));
+  --confetti-shadow-color: color-mix(in srgb, var(--sb-text) 12%, transparent);
+}

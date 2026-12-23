@@ -1,0 +1,94 @@
+[
+  {
+    "key": "themeMode",
+    "name": "ThemeMode",
+    "type": "CHOOSE",
+    "value": "auto",
+    "choices": ["auto", "light", "dark"],
+    "optionLabels": {
+      "auto": "Auto (System)",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "label": "Theme Mode",
+    "description": "Switches the complete token set between the warm-paper light palette and the ink-black dark palette. Auto follows your operating system preference."
+  },
+  {
+    "key": "lightBackground",
+    "name": "LightBackground",
+    "type": "COLOR",
+    "value": "#f4efe1",
+    "label": "Light · Background",
+    "description": "Primary panel and HUD background for the light palette. The paper stock of the theme."
+  },
+  {
+    "key": "lightBorder",
+    "name": "LightBorder",
+    "type": "COLOR",
+    "value": "#2a2823",
+    "label": "Light · Border",
+    "description": "Ink line used for every 1px border in the light palette."
+  },
+  {
+    "key": "darkBackground",
+    "name": "DarkBackground",
+    "type": "COLOR",
+    "value": "#1c1c1e",
+    "label": "Dark · Background",
+    "description": "Primary panel and HUD background for the dark palette. A deep charcoal, never pure black."
+  },
+  {
+    "key": "darkBorder",
+    "name": "DarkBorder",
+    "type": "COLOR",
+    "value": "#8f8a7e",
+    "label": "Dark · Border",
+    "description": "Mid-tone ink line used for every 1px border in the dark palette."
+  },
+  {
+    "key": "accent",
+    "name": "Accent",
+    "type": "COLOR",
+    "value": "#2b59d9",
+    "label": "Accent",
+    "description": "Selection and emphasis colour. While this keeps its default value each palette uses its own accent; changing it overrides both palettes."
+  },
+  {
+    "key": "fontScale",
+    "name": "FontScale",
+    "type": "CHOOSE",
+    "value": "1.0",
+    "choices": ["0.85", "1.0", "1.15"],
+    "optionLabels": {
+      "0.85": "0.85×",
+      "1.0": "1.0×",
+      "1.15": "1.15×"
+    },
+    "label": "Font Scale",
+    "description": "Scales the UI and HUD type while keeping the pixel-grid density intact."
+  },
+  {
+    "key": "componentRadius",
+    "name": "ComponentRadius",
+    "type": "CHOOSE",
+    "value": "0",
+    "choices": ["0", "2", "4"],
+    "optionLabels": {
+      "0": "0 px · Hard corners",
+      "2": "2 px",
+      "4": "4 px"
+    },
+    "label": "Component Radius",
+    "description": "Corner radius for HUD components. Default is 0 px to keep the hard system.css edges. Individual components can override this."
+  },
+  {
+    "key": "hudOpacity",
+    "name": "HudOpacity",
+    "type": "INT",
+    "value": 90,
+    "range": { "min": 0, "max": 100 },
+    "suffix": "%",
+    "label": "HUD Background Opacity",
+    "description": "Opacity of the default HUD component background. Explicit per-component background colours are not affected."
+  }
+]

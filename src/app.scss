@@ -1,0 +1,190 @@
+@use "colors.scss";
+
+/*
+ * SystemBounce type system
+ * ------------------------
+ * Chicago FLF — the System 6 display/chrome face: title bars, captions,
+ *               watermark and menu headings.
+ * Monaco      — the classic Mac programming face: body copy, settings,
+ *               HUD values and the native Minecraft font (nativeFont in
+ *               metadata.json is "Monaco Regular").
+ * ChiKareGo2  — pixel companion for dense labels and badges.
+ * FindersKeepers — characterful accent for stamps and small marks.
+ */
+@font-face {
+    font-family: "ChicagoFLF";
+    src: url("/fonts/ChicagoFLF.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Monaco";
+    src: url("/fonts/Monaco.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "ChiKareGo2";
+    src: url("/fonts/ChiKareGo2.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "FindersKeepers";
+    src: url("/fonts/FindersKeepers.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+*:focus {
+    outline: none;
+}
+
+html,
+body,
+#app {
+    height: 100%;
+}
+
+body {
+    font-family: var(--sb-font-body);
+    font-size: calc(14px * var(--sb-font-scale));
+    color: var(--sb-text);
+    user-select: none;
+    overflow: hidden;
+    -webkit-font-smoothing: none;
+    text-rendering: optimizeSpeed;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* Retro system utility classes. Components may use these or define their own. */
+
+.sb-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: calc(22px * var(--sb-font-scale));
+    padding: 3px 6px;
+    background-color: var(--sb-titlebar-bg);
+    color: var(--sb-titlebar-text);
+    border-bottom: 1px solid var(--sb-border);
+    font-family: var(--sb-font-display);
+    font-size: calc(12px * var(--sb-font-scale));
+    letter-spacing: 0.02em;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.sb-titlebar-stripes {
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: calc(14px * var(--sb-font-scale));
+    background: repeating-linear-gradient(
+        180deg,
+        var(--sb-titlebar-stripe) 0,
+        var(--sb-titlebar-stripe) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    opacity: 0.55;
+}
+
+.sb-close-box {
+    flex: 0 0 auto;
+    width: calc(11px * var(--sb-font-scale));
+    height: calc(11px * var(--sb-font-scale));
+    border: 1px solid var(--sb-border);
+    background-color: var(--sb-bg-primary);
+}
+
+.sb-double-border {
+    border: 1px solid var(--sb-border);
+    box-shadow: inset 0 0 0 2px var(--sb-bg-primary), inset 0 0 0 3px var(--sb-border-subtle);
+}
+
+.sb-hard-shadow {
+    box-shadow: 3px 3px 0 var(--sb-shadow);
+}
+
+.sb-inset {
+    background-color: var(--sb-bg-inset);
+    border: 1px solid var(--sb-border-subtle);
+}
+
+.sb-divider {
+    height: 1px;
+    background-color: var(--sb-border-subtle);
+    border: 0;
+}
+
+.sb-cap {
+    font-family: var(--sb-font-display);
+    font-size: calc(11px * var(--sb-font-scale));
+    letter-spacing: 0.04em;
+    color: var(--sb-text-muted);
+}
+
+.sb-selection {
+    background-color: var(--sb-selection);
+    color: var(--sb-selection-text);
+}
+
+::selection {
+    background-color: var(--sb-selection);
+    color: var(--sb-selection-text);
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--sb-bg-inset);
+    border-left: 1px solid var(--sb-border-subtle);
+}
+
+::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--sb-border);
+    border: 2px solid var(--sb-bg-inset);
+    border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--sb-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -1,0 +1,63 @@
+{
+  "name": "Hotbar",
+  "description": "Replaces the vanilla hotbar and status display.",
+  "enabled": false,
+  "singleton": true,
+  "alignment": {
+    "horizontalAlignment": "CenterTranslated",
+    "horizontalOffset": 0,
+    "verticalAlignment": "Bottom",
+    "verticalOffset": 15
+  },
+  "values": [
+    {
+      "type": "COLOR",
+      "name": "Background",
+      "value": 0
+    },
+    {
+      "type": "COLOR",
+      "name": "Border",
+      "value": 0
+    },
+    {
+      "type": "COLOR",
+      "name": "SelectedBorder",
+      "value": 0
+    },
+    {
+      "type": "COLOR",
+      "name": "SelectedBackground",
+      "value": 0
+    },
+    {
+      "type": "INT",
+      "name": "BackgroundOpacity",
+      "value": 90,
+      "range": {
+        "min": 0,
+        "max": 100
+      },
+      "suffix": "%"
+    },
+    {
+      "type": "CHOOSE",
+      "name": "Radius",
+      "value": "Theme",
+      "choices": ["Theme", "0", "2", "4"]
+    },
+    {
+      "type": "BOOLEAN",
+      "name": "DoubleBorder",
+      "value": false
+    }
+  ],
+  "tweaks": [
+    "TWEAK_HOTBAR",
+    "DISABLE_STATUS_BAR",
+    "DISABLE_EXP_BAR",
+    "DISABLE_HELD_ITEM_TOOL_TIP",
+    "DISABLE_OVERLAY_MESSAGE",
+    "DISABLE_LOCATOR_BAR"
+  ]
+}

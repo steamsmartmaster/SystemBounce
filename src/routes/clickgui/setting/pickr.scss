@@ -1,0 +1,240 @@
+
+.pcr-button {
+    display: none;
+}
+
+/* Inline pickr: square System 6 tool surface, no material styling. */
+.pcr-app {
+    width: 100% !important;
+    padding: 0 !important;
+    background-color: transparent !important;
+    margin-top: 8px;
+    margin-bottom: -10px;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-family: var(--sb-font-mono) !important;
+}
+
+.pcr-app[data-theme="classic"] {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+}
+
+/* NOTE: Border radius disabled because of slight render bug */
+.pcr-palette::before,
+.pcr-palette {
+    border-radius: 0 !important;
+}
+
+.pcr-app .pcr-selection {
+    gap: 4px;
+}
+
+.pcr-app[data-theme="classic"] .pcr-selection .pcr-color-palette {
+    height: 8em;
+    border: 1px solid var(--sb-border) !important;
+    border-radius: 0 !important;
+    background-color: var(--sb-bg-inset) !important;
+    overflow: hidden;
+}
+
+.pcr-app[data-theme="classic"] .pcr-selection .pcr-color-chooser,
+.pcr-app[data-theme="classic"] .pcr-selection .pcr-color-opacity {
+    margin-left: 0;
+}
+
+/* Square slider rails (hue / opacity). */
+.pcr-app[data-theme="classic"] .pcr-selection .pcr-color-chooser .pcr-slider,
+.pcr-app[data-theme="classic"] .pcr-selection .pcr-color-opacity .pcr-slider {
+    width: 10px;
+    border: 1px solid var(--sb-border) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.pcr-app[data-theme="classic"] .pcr-selection .pcr-color-chooser .pcr-slider:focus,
+.pcr-app[data-theme="classic"] .pcr-selection .pcr-color-opacity .pcr-slider:focus,
+.pcr-app .pcr-palette:focus {
+    box-shadow: none !important;
+    outline: 1px solid var(--sb-accent) !important;
+    outline-offset: 1px;
+}
+
+/* Square picker marker, hard ring instead of circular white knob. */
+.pcr-app .pcr-selection .pcr-picker {
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--sb-bg-primary) !important;
+    border-radius: 0 !important;
+    outline: 1px solid var(--sb-text) !important;
+    outline-offset: -1px;
+    box-shadow: none !important;
+}
+
+/* Preview strip (hidden by components config, styled for completeness). */
+.pcr-app[data-theme="classic"] .pcr-selection .pcr-color-preview {
+    width: 2em;
+    margin-right: 4px;
+    border: 1px solid var(--sb-border) !important;
+    border-radius: 0 !important;
+    overflow: hidden;
+}
+
+.pcr-app[data-theme="classic"] .pcr-selection .pcr-color-preview .pcr-last-color,
+.pcr-app[data-theme="classic"] .pcr-selection .pcr-color-preview .pcr-current-color {
+    border-radius: 0 !important;
+}
+
+.pcr-app[data-theme="classic"] .pcr-selection .pcr-color-preview::before {
+    border-radius: 0 !important;
+}
+
+/* Swatches: square chips. */
+.pcr-app .pcr-swatches {
+    gap: 4px;
+    margin-top: 8px;
+}
+
+.pcr-app .pcr-swatches > button {
+    border-radius: 0 !important;
+    outline: 1px solid var(--sb-border) !important;
+    outline-offset: -1px;
+    background: transparent !important;
+}
+
+.pcr-app .pcr-swatches > button::before,
+.pcr-app .pcr-swatches > button::after {
+    border-radius: 0 !important;
+    border: none !important;
+}
+
+.pcr-app .pcr-swatches > button:hover {
+    filter: none !important;
+    outline-color: var(--sb-accent) !important;
+}
+
+.pcr-app .pcr-swatches > button.pcr-active {
+    outline: 1px solid var(--sb-accent) !important;
+    box-shadow: none !important;
+}
+
+/* Interaction strip (hidden by config, styled for completeness). */
+.pcr-app .pcr-interaction {
+    gap: 4px;
+    margin: 8px 0 0 0 !important;
+}
+
+.pcr-app .pcr-interaction > * {
+    margin: 0 !important;
+}
+
+.pcr-app .pcr-interaction input {
+    border: 1px solid var(--sb-border-subtle) !important;
+    border-radius: 0 !important;
+    background-color: var(--sb-bg-inset) !important;
+    color: var(--sb-text) !important;
+    font-family: var(--sb-font-mono) !important;
+    font-size: 11px !important;
+    letter-spacing: 0 !important;
+    padding: 5px 6px !important;
+    margin-top: 0 !important;
+    transition: none !important;
+}
+
+.pcr-app .pcr-interaction .pcr-result {
+    border: 1px solid var(--sb-border-subtle) !important;
+    border-radius: 0 !important;
+    background-color: var(--sb-bg-inset) !important;
+    color: var(--sb-text) !important;
+    font-family: var(--sb-font-mono) !important;
+    font-size: 11px !important;
+    letter-spacing: 0 !important;
+    cursor: text !important;
+}
+
+.pcr-app .pcr-interaction .pcr-result::selection {
+    background: var(--sb-accent) !important;
+    color: var(--sb-bg-primary) !important;
+}
+
+.pcr-app .pcr-interaction input:hover {
+    filter: none !important;
+    border-color: var(--sb-border) !important;
+}
+
+.pcr-app .pcr-interaction input:focus,
+.pcr-app .pcr-interaction .pcr-result:focus {
+    box-shadow: none !important;
+    outline: none !important;
+    border-color: var(--sb-accent) !important;
+}
+
+.pcr-app .pcr-interaction .pcr-type {
+    font-family: var(--sb-font-display) !important;
+    font-size: 10px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.08em !important;
+    color: var(--sb-text-muted) !important;
+    cursor: pointer !important;
+}
+
+.pcr-app .pcr-interaction .pcr-type.active {
+    background-color: var(--sb-accent-soft) !important;
+    color: var(--sb-accent) !important;
+    border-color: var(--sb-accent) !important;
+}
+
+.pcr-app .pcr-interaction .pcr-save,
+.pcr-app .pcr-interaction .pcr-cancel,
+.pcr-app .pcr-interaction .pcr-clear {
+    border: 1px solid var(--sb-border) !important;
+    border-radius: 0 !important;
+    font-family: var(--sb-font-display) !important;
+    font-size: 10px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.08em !important;
+    padding: 5px 8px !important;
+    cursor: pointer !important;
+}
+
+.pcr-app .pcr-interaction .pcr-save {
+    background-color: var(--sb-accent) !important;
+    color: var(--sb-bg-primary) !important;
+    border-color: var(--sb-accent) !important;
+}
+
+.pcr-app .pcr-interaction .pcr-cancel,
+.pcr-app .pcr-interaction .pcr-clear {
+    background-color: var(--sb-bg-secondary) !important;
+    color: var(--sb-text) !important;
+}
+
+.pcr-app .pcr-interaction .pcr-save:hover,
+.pcr-app .pcr-interaction .pcr-cancel:hover,
+.pcr-app .pcr-interaction .pcr-clear:hover {
+    filter: none !important;
+}
+
+.pcr-app .pcr-interaction .pcr-clear:focus,
+.pcr-app .pcr-interaction .pcr-cancel:focus,
+.pcr-app .pcr-interaction .pcr-save:focus {
+    box-shadow: none !important;
+    outline: 1px solid var(--sb-accent) !important;
+    outline-offset: 1px;
+}
+
+.pcr-app input::selection,
+.pcr-app .pcr-result::selection {
+    background: var(--sb-accent) !important;
+    color: var(--sb-bg-primary) !important;
+}
+
+.color-pickr-button {
+    border: 1px solid var(--sb-border) !important;
+}
+
+.color-pickr-button:focus {
+    outline: none !important;
+}

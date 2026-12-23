@@ -1,0 +1,142 @@
+{
+  "id": "systembounce",
+  "name": "SystemBounce",
+  "version": "1.0.0",
+  "authors": [
+    "SystemBounce Contributors"
+  ],
+  "splash": {
+    "animation": "splash/animation.json",
+    "background": "#1c1c1e",
+    "text": "#ece6d6",
+    "accent": "#8fa9ff"
+  },
+  "colors": {
+    "Accent": "#2b59d9",
+    "Tint": "#f4efe1"
+  },
+  "screens": [
+    "clickgui",
+    "title",
+    "proxymanager",
+    "multiplayer",
+    "altmanager",
+    "customize",
+    "singleplayer"
+  ],
+  "overlays": [
+    "basicmenu",
+    "hud",
+    "inventory",
+    "container",
+    "connecting",
+    "disconnected",
+    "browser"
+  ],
+  "components": [
+    "Watermark",
+    "TabGui",
+    "ArrayList",
+    "TargetHud",
+    "ArmorItems",
+    "Minimap",
+    "BlockCounter",
+    "Hotbar",
+    "Inventory",
+    "Text",
+    "Image",
+    "Notifications",
+    "Scoreboard",
+    "InventoryStatistics",
+    "CraftingInventory",
+    "EnderChestInventory",
+    "Effects",
+    "Keystrokes",
+    "Taco",
+    "KeyBinds",
+    "ClosedCaptions"
+  ],
+  "fonts": [
+    "ChicagoFLF.ttf",
+    "Monaco.ttf",
+    "ChiKareGo2.ttf",
+    "FindersKeepers.ttf"
+  ],
+  "nativeFont": "Monaco Regular",
+  "backgrounds": [
+    {
+      "name": "background",
+      "types": [
+        "frag",
+        "png"
+      ]
+    }
+  ],
+  "values": [
+    {
+      "type": "CHOOSE",
+      "name": "ThemeMode",
+      "value": "auto",
+      "choices": [
+        "auto",
+        "light",
+        "dark"
+      ]
+    },
+    {
+      "type": "COLOR",
+      "name": "LightBackground",
+      "value": 4294242273
+    },
+    {
+      "type": "COLOR",
+      "name": "LightBorder",
+      "value": 4280952867
+    },
+    {
+      "type": "COLOR",
+      "name": "DarkBackground",
+      "value": 4280032286
+    },
+    {
+      "type": "COLOR",
+      "name": "DarkBorder",
+      "value": 4287597182
+    },
+    {
+      "type": "COLOR",
+      "name": "Accent",
+      "value": 4281031129
+    },
+    {
+      "type": "CHOOSE",
+      "name": "FontScale",
+      "value": "1.0",
+      "choices": [
+        "0.85",
+        "1.0",
+        "1.15"
+      ]
+    },
+    {
+      "type": "CHOOSE",
+      "name": "ComponentRadius",
+      "value": "0",
+      "choices": [
+        "0",
+        "2",
+        "4"
+      ]
+    },
+    {
+      "type": "INT",
+      "name": "HudOpacity",
+      "value": 90,
+      "range": {
+        "min": 0,
+        "max": 100
+      },
+      "suffix": "%"
+    }
+  ]
+}

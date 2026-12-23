@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-sb-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>SystemBounce</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <link rel="preload" href="/fonts/ChicagoFLF.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="/fonts/Monaco.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <script>
+        // Paint the correct surface before the bundle loads, so the theme does
+        // not flash light when LiquidBounce opens on a dark desktop.
+        (function () {
+            try {
+                var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.dataset.sbTheme = dark ? "dark" : "light";
+                document.documentElement.style.colorScheme = dark ? "dark" : "light";
+            } catch (error) {
+                /* keep the light default */
+            }
+        })();
+    </script>
+    <style>
+        /* Minimal first-paint tokens; the complete set is applied by theme_config.ts. */
+        :root {
+            --sb-bg-primary: #f4efe1;
+            --sb-text: #201e1a;
+            --sb-font-body: "Monaco", "ChicagoFLF", monospace;
+        }
+        :root[data-sb-theme="dark"] {
+            --sb-bg-primary: #1c1c1e;
+            --sb-text: #ece6d6;
+        }
+        /*
+         * LiquidBounce renders this page in a transparent CEF window layered over
+         * the running game. The document itself must never paint a background:
+         * otherwise the world, the native pause/chat screens and every vanilla
+         * screen behind the overlay become invisible. Opaque paper surfaces are
+         * painted by the routes that own them (.menu, ClickGUI, Browser, ...).
+         */
+        html, body { margin: 0; height: 100%; background: transparent; color: var(--sb-text); }
+        #app { background: transparent; }
+    </style>
+</head>
+
+<body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>

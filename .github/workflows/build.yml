@@ -1,0 +1,108 @@
+name: Build & Publish
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  ZIP_NAME: systembounce
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npm run check
+
+      - name: Build theme
+        run: npm run build
+
+      - name: Audit built dist
+        run: npm run audit
+
+      - name: Package theme
+        id: package
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_EVENT_NAME}" = "release" ]; then
+            VERSION="${{ github.event.release.tag_name }}"
+          else
+            VERSION="build-$(git rev-parse --short HEAD)-$(date +%Y%m%d%H%M%S)"
+          fi
+          ARCHIVE="${ZIP_NAME}-${VERSION}.zip"
+          # Theme files go at the archive root, the way the client unpacks them.
+          (cd dist && zip -r "../${ARCHIVE}" . -x '*.map')
+          echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
+          echo "archive=${ARCHIVE}" >> "${GITHUB_OUTPUT}"
+          ls -lh "${ARCHIVE}"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.ZIP_NAME }}-${{ steps.package.outputs.version }}
+          path: ${{ steps.package.outputs.archive }}
+          retention-days: 14
+
+      - name: Attach archive to the GitHub release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCHIVE: ${{ steps.package.outputs.archive }}
+        run: |
+          set -euo pipefail
+          gh release upload "${{ github.event.release.tag_name }}" "${ARCHIVE}" --clobber
+
+      - name: Publish to the LiquidBounce Marketplace
+        if: github.event_name == 'release' && !github.event.release.prerelease && vars.MARKETPLACE_ITEM_ID != ''
+        env:
+          API_TOKEN: ${{ secrets.API_TOKEN }}
+          ITEM_ID: ${{ vars.MARKETPLACE_ITEM_ID }}
+          ARCHIVE: ${{ steps.package.outputs.archive }}
+          VERSION: ${{ github.event.release.tag_name }}
+          CHANGELOG: ${{ github.event.release.body }}
+          SOURCE_RELEASE_URL: ${{ github.event.release.html_url }}
+        run: |
+          set -euo pipefail
+          if [ -z "${API_TOKEN}" ]; then
+            echo "[ERROR] Repository secret API_TOKEN is not set." >&2
+            exit 1
+          fi
+          SOURCE_COMMIT=$(git rev-parse HEAD)
+          echo "Publishing ${ARCHIVE} as ${VERSION} to item ${ITEM_ID}..."
+          # --form-string: a release body starting with @ must not be read as a file.
+          curl --fail-with-body -X POST \
+            "https://api.liquidbounce.net/marketplace/items/${ITEM_ID}/revisions" \
+            -H "Authorization: Bearer ${API_TOKEN}" \
+            -F "file=@${ARCHIVE}" \
+            --form-string "version=${VERSION}" \
+            --form-string "changelog=${CHANGELOG}" \
+            --form-string "sourceRepository=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" \
+            --form-string "sourceRef=${GITHUB_REF}" \
+            --form-string "sourceCommit=${SOURCE_COMMIT}" \
+            --form-string "sourceReleaseTag=${VERSION}" \
+            --form-string "sourceReleaseUrl=${SOURCE_RELEASE_URL}" \
+            --form-string "sourceBuildUrl=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
