@@ -6,21 +6,21 @@
 
 ---
 
-## 0. 仓库与推送（已就绪）
+## 0. 仓库与推送（已推送完成）
 
-源码仓库：**<https://github.com/steamsmartmaster/SystemBounce>**（公开仓库，已创建；本机已配置 `origin`）。
+源码仓库：**<https://github.com/steamsmartmaster/SystemBounce>**（公开；`main` 已推送，最新提交 `4797a3d`，远端 617 个文件）。
 
-- 本目录是本地 git 仓库，`main` 分支已完成提交；本机已执行 `git remote add origin https://github.com/steamsmartmaster/SystemBounce.git`。
-- 推送（远端已有初始 README，已合并进本地历史，直接快进推送即可；需要本机可用的 GitHub 登录凭据）：
+- 已配置 `origin`；远端最初的 README 初始提交 `f53aa02` 已合并进本地历史（README 已包含原 About 句子），后续直接快进推送即可。
+- 以后更新代码后推送：双击 `push-systembounce.bat`（使用 `C:\Program Files\Git\cmd\git.exe` + Windows 凭据管理器；本机已验证可用），或执行：
 
 ```bash
 cd D:/sss-data/workplace/SystemBounce
-git push -u origin main
+"C:\Program Files\Git\cmd\git.exe" push -u origin main
 ```
 
-> 如果 `git push` 提示输入用户名密码：GitHub 已不支持账号密码，请用 [GitHub Desktop](https://desktop.github.com/)（"Add existing repository" 选择本目录 → Publish / Push），或安装 GitHub CLI 后执行 `gh auth login` 再 push。**不要把 API Token 或密码发在聊天里。**
+> GitHub 不接受账号密码。若凭据失效，改用 `push-systembounce-token.bat`（提示粘贴 Classic PAT，`repo` scope；仅本次使用、不保存）或 GitHub Desktop。**不要把 token/密码发到聊天里。**
 
-推送完成后，表单里的 Source URL 填 `https://github.com/steamsmartmaster/SystemBounce`；`README.md`、本文件与 `.github/workflows/build.yml` 里都已引用该仓库地址。
+表单里的 Source URL 直接填 `https://github.com/steamsmartmaster/SystemBounce`；`dist/` 不在仓库里（`.gitignore`），由 Release 时的 GitHub Actions 构建。
 
 ---
 
@@ -52,7 +52,7 @@ SystemBounce
 https://github.com/steamsmartmaster/SystemBounce
 ```
 
-必须是已推送成功的公开仓库地址（远端已有初始 README，本地已合并并领先 3 个提交；推送 `main` 后即可访问完整源码）。
+已推送成功；`main` 最新提交 `4797a3d`，仓库首页可直接看到完整源码、README、LICENSE 与 `.github/workflows/build.yml`。
 
 ### 1.5 两个复选框
 
