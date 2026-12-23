@@ -15,11 +15,11 @@
 
 :root {
   /* Type: ChicagoFLF for captions/title bars, Monaco for data and body. */
-  --sb-font-display: "ChicagoFLF", "Chicago", "Monaco", monospace;
-  --sb-font-mono: "Monaco", "ChicagoFLF", monospace;
+  --sb-font-display: "ChicagoFLF", "Chicago", "Monaco", "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", sans-serif;
+  --sb-font-mono: "Monaco", "ChicagoFLF", "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", monospace;
   --sb-font-body: var(--sb-font-mono);
-  --sb-font-finder: "FindersKeepers", "ChicagoFLF", monospace;
-  --sb-font-kare: "ChiKareGo2", "ChicagoFLF", monospace;
+  --sb-font-finder: "FindersKeepers", "ChicagoFLF", "Segoe UI Symbol", sans-serif;
+  --sb-font-kare: "ChiKareGo2", "ChicagoFLF", "Segoe UI Symbol", sans-serif;
 }
 
 :root {
