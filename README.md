@@ -1,5 +1,7 @@
 # SystemBounce
 
+> *A LiquidBounce Apple's System OS theme that ran from 1984–1991.*
+
 > 给 LiquidBounce 的一套 **System 6 / system.css** 风格主题：暖纸与墨线、深炭与米白、硬边框与双层轮廓、等宽字体与工具面板式的秩序。  
 > 单色基底，双向延展；所有颜色、边框、字体与密度都通过 CSS 自定义属性与声明式设置暴露。
 

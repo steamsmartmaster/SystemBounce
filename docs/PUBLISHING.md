@@ -11,7 +11,7 @@
 源码仓库：**<https://github.com/steamsmartmaster/SystemBounce>**（公开仓库，已创建；本机已配置 `origin`）。
 
 - 本目录是本地 git 仓库，`main` 分支已完成提交；本机已执行 `git remote add origin https://github.com/steamsmartmaster/SystemBounce.git`。
-- 首次推送（需要本机可用的 GitHub 登录凭据；若尚未登录，用 GitHub Desktop 或 `gh auth login`，或直接在本机执行）：
+- 推送（远端已有初始 README，已合并进本地历史，直接快进推送即可；需要本机可用的 GitHub 登录凭据）：
 
 ```bash
 cd D:/sss-data/workplace/SystemBounce
@@ -52,7 +52,7 @@ SystemBounce
 https://github.com/steamsmartmaster/SystemBounce
 ```
 
-必须是已推送成功的公开仓库地址（当前仓库为空，推送 `main` 后即可访问源码）。
+必须是已推送成功的公开仓库地址（远端已有初始 README，本地已合并并领先 3 个提交；推送 `main` 后即可访问完整源码）。
 
 ### 1.5 两个复选框
 
