@@ -6,22 +6,21 @@
 
 ---
 
-## 0. 先决条件（只有这一项需要你提供）
+## 0. 仓库与推送（已就绪）
 
-发布必须有一个 **公开的 GitHub 仓库**，因为表单里的 **Source URL** 是必填项。
+源码仓库：**<https://github.com/steamsmartmaster/SystemBounce>**（公开仓库，已创建；本机已配置 `origin`）。
 
-- 仓库尚未创建：在 GitHub 新建一个 **Public** 仓库，名字建议 `SystemBounce`；**不要**勾选 Add README / .gitignore / license（本地已准备好）。
-- 本目录已经是本地 git 仓库并完成了首个提交（`main` 分支，见 `git log`）。你只需要把 GitHub 仓库地址告诉执行者，或自己在本地执行：
+- 本目录是本地 git 仓库，`main` 分支已完成提交；本机已执行 `git remote add origin https://github.com/steamsmartmaster/SystemBounce.git`。
+- 首次推送（需要本机可用的 GitHub 登录凭据；若尚未登录，用 GitHub Desktop 或 `gh auth login`，或直接在本机执行）：
 
 ```bash
 cd D:/sss-data/workplace/SystemBounce
-git remote add origin https://github.com/<你的 GitHub 用户名>/SystemBounce.git
 git push -u origin main
 ```
 
-> `git push` 需要你的 GitHub 登录凭据；如果本机没登录，可以装 [GitHub Desktop](https://desktop.github.com/)，用 "Add existing repository" 选择 `D:\sss-data\workplace\SystemBounce`，然后 Publish repository；或者把仓库地址发我，我配置好 remote 后你在本机执行 `git push`。**不要把 API Token 或密码发在聊天里。**
+> 如果 `git push` 提示输入用户名密码：GitHub 已不支持账号密码，请用 [GitHub Desktop](https://desktop.github.com/)（"Add existing repository" 选择本目录 → Publish / Push），或安装 GitHub CLI 后执行 `gh auth login` 再 push。**不要把 API Token 或密码发在聊天里。**
 
-下面所有 `<你的 GitHub 用户名>` 都替换成实际用户名（例如 `https://github.com/alice/SystemBounce`）。
+推送完成后，表单里的 Source URL 填 `https://github.com/steamsmartmaster/SystemBounce`；`README.md`、本文件与 `.github/workflows/build.yml` 里都已引用该仓库地址。
 
 ---
 
@@ -41,7 +40,7 @@ SystemBounce
 
 ### 1.3 Description
 
-把 [`docs/MARKETPLACE.md`](MARKETPLACE.md) **整个文件**的内容复制粘贴进去（约 5.8k 字符，远低于 20000 上限）。
+把 [`docs/MARKETPLACE.md`](MARKETPLACE.md) **整个文件**的内容复制粘贴进去（约 7.5k 字符，远低于 20000 上限）。
 
 - 这是英文版；网站面向国际用户，`JelloBounce`、`BeautifyBounce`、`Wurst` 等主题描述都是英文。
 - 文件里不含 Markdown 图片链接；截图在创建资源后上传到画廊（表单说明：*screenshots and dependencies come after creating it*）。
@@ -50,10 +49,10 @@ SystemBounce
 ### 1.4 Source URL
 
 ```text
-https://github.com/<你的 GitHub 用户名>/SystemBounce
+https://github.com/steamsmartmaster/SystemBounce
 ```
 
-必须是第 0 步推送成功的公开仓库地址。
+必须是已推送成功的公开仓库地址（当前仓库为空，推送 `main` 后即可访问源码）。
 
 ### 1.5 两个复选框
 

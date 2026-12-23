@@ -347,7 +347,7 @@ SystemBounce/
 
 发布清单、可直接粘贴的 **Description**、截图顺序与 GitHub Release/API 配置见 [`docs/PUBLISHING.md`](docs/PUBLISHING.md) 与 [`docs/MARKETPLACE.md`](docs/MARKETPLACE.md)。简短流程：
 
-1. 建公开 GitHub 仓库并推送本仓库源码（`main`）。
+1. 公开源码仓库：[github.com/steamsmartmaster/SystemBounce](https://github.com/steamsmartmaster/SystemBounce)（本地 `origin` 已配置，`git push -u origin main` 即可推送 `main`）。
 2. 在 <https://liquidbounce.net/account/resources> → **New resource**：Type `Theme`、Name `SystemBounce`、Description 复制 `docs/MARKETPLACE.md`、Source URL 填仓库地址；建议关闭 community edits、勾选 staff 可编辑 README/截图。
 3. 创建后上传 7 张推荐截图（`docs/PUBLISHING.md` §2）；在资源页记下 **Item ID** 并生成 **API Token**。
 4. GitHub 仓库 Settings → Secrets and variables → Actions：Variable `MARKETPLACE_ITEM_ID`、Secret `API_TOKEN`。
