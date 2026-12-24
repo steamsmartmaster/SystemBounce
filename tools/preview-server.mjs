@@ -708,6 +708,13 @@ function broadcastPreviewEvents() {
             { text: { color: "var(--sb-text-muted)", text: "Vexal joined the game" }, direction: "LEFT", textColor: 0, backgroundColor: 0 },
         ],
     });
+    // BlockCounter renders nothing until it gets a count: push one on demand so
+    // promo captures and manual previews show the panel without waiting a tick.
+    broadcast("blockCountChange", {
+        nextBlock: "minecraft:obsidian",
+        count: 64 + (previewState.hudTick ?? 0) % 5 * 7,
+    });
+    previewState.hudTick = (previewState.hudTick ?? 0) + 1;
     PREVIEW_NOTICES.forEach((notice, index) => {
         setTimeout(() => {
             if (previewState.virtualScreen === "hud") broadcast("notification", notice);
